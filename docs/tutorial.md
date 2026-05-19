@@ -19,6 +19,69 @@ Open:
 http://localhost:8080
 ```
 
+The stack is defined in `docker-compose.yml`:
+
+```yaml
+services:
+  postgres:
+    image: postgres:16
+    container_name: keycloaklearn-postgres
+    environment:
+      POSTGRES_DB: keycloak
+      POSTGRES_USER: keycloak
+      POSTGRES_PASSWORD: keycloak
+    volumes:
+      - keycloaklearn-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U keycloak -d keycloak"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - keycloaklearn
+
+  keycloak:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: keycloaklearn-keycloak:26.2.1
+    container_name: keycloaklearn-keycloak
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: keycloak
+      KC_HTTP_ENABLED: "true"
+      KC_HOSTNAME: localhost
+      KC_HOSTNAME_STRICT: "false"
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+    command: ["start", "--optimized", "--import-realm"]
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./realms:/opt/keycloak/data/import:ro
+    networks:
+      - keycloaklearn
+
+networks:
+  keycloaklearn:
+
+volumes:
+  keycloaklearn-postgres-data:
+```
+
+What this compose file does:
+
+- `postgres` runs the Keycloak database.
+- `keycloak` builds the local custom Keycloak image from `Dockerfile`.
+- `depends_on` waits for Postgres to become healthy before Keycloak starts.
+- `8080:8080` exposes Keycloak at `http://localhost:8080`.
+- `./realms:/opt/keycloak/data/import:ro` imports the tutorial realm at startup.
+- `command: ["start", "--optimized", "--import-realm"]` starts the optimized Keycloak server and imports realm files.
+
 Admin credentials:
 
 ```text

@@ -16,6 +16,8 @@ Read the full tutorial:
 
 [Tutorial: OAuth 2.0, OpenID Connect, PKCE, and SSO with Keycloak](tutorial.md)
 
+The tutorial includes the full `docker-compose.yml` content and explains what each service, port, volume, and startup command is doing.
+
 Then compare the implementation against OAuth.net concepts:
 
 [OAuth.net to Local Keycloak SSO Crosswalk](oauth-sso-crosswalk.md)
