@@ -1,0 +1,4 @@
+title: Keycloak SSO Learning Lab
+description: Learn OAuth 2.0, OpenID Connect, PKCE, and SSO with a local Keycloak instance.
+theme: minima
+markdown: kramdown
