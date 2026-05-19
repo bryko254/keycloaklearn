@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SSO App Two</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #18202f;
+        background: #f4f6f8;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 32px;
+      }
+
+      main {
+        width: min(900px, 100%);
+        display: grid;
+        gap: 18px;
+      }
+
+      .panel {
+        background: #ffffff;
+        border: 1px solid #d7dde5;
+        border-radius: 8px;
+        padding: 22px;
+        box-shadow: 0 10px 30px rgba(24, 32, 47, 0.08);
+      }
+
+      .top {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: start;
+      }
+
+      h1 {
+        margin: 0 0 6px;
+        font-size: 28px;
+        line-height: 1.2;
+      }
+
+      p {
+        margin: 0;
+        line-height: 1.55;
+        color: #4b5565;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      button,
+      a.button {
+        border: 1px solid #0f766e;
+        background: #0f766e;
+        color: #ffffff;
+        border-radius: 6px;
+        padding: 10px 14px;
+        font: inherit;
+        font-weight: 650;
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      button.secondary,
+      a.secondary {
+        background: #ffffff;
+        color: #0f766e;
+      }
+
+      button.danger {
+        border-color: #c63d3d;
+        color: #c63d3d;
+        background: #ffffff;
+      }
+
+      dl {
+        display: grid;
+        grid-template-columns: 180px 1fr;
+        gap: 10px 14px;
+        margin: 0;
+      }
+
+      dt {
+        font-weight: 700;
+        color: #2f3a4d;
+      }
+
+      dd {
+        margin: 0;
+        min-width: 0;
+        overflow-wrap: anywhere;
+        color: #4b5565;
+      }
+
+      pre {
+        margin: 0;
+        overflow: auto;
+        max-height: 280px;
+        padding: 14px;
+        border-radius: 8px;
+        border: 1px solid #d7dde5;
+        background: #101828;
+        color: #e8eef8;
+        font-size: 13px;
+      }
+
+      .status {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        padding: 6px 10px;
+        background: #eaf6ef;
+        color: #137333;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .status.off {
+        background: #fff4e5;
+        color: #9a5b00;
+      }
+
+      @media (max-width: 700px) {
+        body {
+          padding: 18px;
+        }
+
+        .top,
+        dl {
+          display: grid;
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="panel top">
+        <div>
+          <h1>SSO App Two</h1>
+          <p>Second public OpenID Connect client in the same realm, used to show shared Keycloak SSO.</p>
+        </div>
+        <span id="status" class="status off">Signed out</span>
+      </section>
+
+      <section class="panel">
+        <div class="actions">
+          <button id="login">Login with Keycloak</button>
+          <button id="logout" class="danger">Logout everywhere</button>
+          <a class="button secondary" href="http://localhost:3011">Open App One</a>
+          <a class="button secondary" href="http://localhost:8080/admin/master/console/#/keycloaklearn/clients" target="_blank" rel="noreferrer">Keycloak Clients</a>
+        </div>
+      </section>
+
+      <section class="panel">
+        <dl>
+          <dt>Realm</dt>
+          <dd>keycloaklearn</dd>
+          <dt>Client ID</dt>
+          <dd id="clientId"></dd>
+          <dt>Issuer</dt>
+          <dd id="issuer"></dd>
+          <dt>Redirect URI</dt>
+          <dd id="redirectUri"></dd>
+          <dt>User</dt>
+          <dd id="user">No token yet</dd>
+        </dl>
+      </section>
+
+      <section class="panel">
+        <pre id="tokens">No tokens yet.</pre>
+      </section>
+    </main>
+
+    <script>
+      const config = {
+        appName: "SSO App Two",
+        clientId: "sso-app-two",
+        issuer: "http://localhost:8080/realms/keycloaklearn",
+        redirectUri: "http://localhost:3012/callback",
+        storageKey: "sso-app-two.tokens",
+        verifierKey: "sso-app-two.pkce"
+      };
+    </script>
+    <script src="/oauth-demo.js"></script>
+  </body>
+</html>

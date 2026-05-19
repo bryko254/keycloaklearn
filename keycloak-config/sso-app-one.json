@@ -1,0 +1,20 @@
+{
+  "clientId": "sso-app-one",
+  "name": "SSO App One",
+  "enabled": true,
+  "publicClient": true,
+  "protocol": "openid-connect",
+  "standardFlowEnabled": true,
+  "directAccessGrantsEnabled": false,
+  "implicitFlowEnabled": false,
+  "redirectUris": [
+    "http://localhost:3011/*"
+  ],
+  "webOrigins": [
+    "http://localhost:3011"
+  ],
+  "attributes": {
+    "pkce.code.challenge.method": "S256",
+    "post.logout.redirect.uris": "http://localhost:3011/*"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "realm": "keycloaklearn",
+  "enabled": true,
+  "displayName": "Keycloak Learn",
+  "registrationAllowed": true,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "editUsernameAllowed": false,
+  "clients": [
+    {
+      "clientId": "sso-app-one",
+      "name": "SSO App One",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "redirectUris": [
+        "http://localhost:3011/*"
+      ],
+      "webOrigins": [
+        "http://localhost:3011"
+      ],
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:3011/*"
+      }
+    },
+    {
+      "clientId": "sso-app-two",
+      "name": "SSO App Two",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "redirectUris": [
+        "http://localhost:3012/*"
+      ],
+      "webOrigins": [
+        "http://localhost:3012"
+      ],
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:3012/*"
+      }
+    },
+    {
+      "clientId": "keycloaklearn-app",
+      "name": "Keycloak Learn App",
+      "enabled": true,
+      "publicClient": true,
+      "redirectUris": [
+        "http://localhost:3000/*",
+        "http://localhost:8080/*"
+      ],
+      "webOrigins": [
+        "http://localhost:3000",
+        "http://localhost:8080"
+      ],
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true
+    }
+  ],
+  "users": [
+    {
+      "username": "learner",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "learner@example.test",
+      "firstName": "Keycloak",
+      "lastName": "Learner",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "learner",
+          "temporary": false
+        }
+      ]
+    }
+  ]
+}
